@@ -4,7 +4,7 @@ import os
 load_dotenv()
 
 api_key = os.getenv("OPENAI_API_KEY")
-print("Loaded API Key:", os.getenv("OPENAI_API_KEY"))
+#print("Loaded API Key:", os.getenv("OPENAI_API_KEY"))
 
 
 
