@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHAIR</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main>
+        <h1>CHAIR</h1>
+
+        <!-- Chat Output Area (Above input box) -->
+        <div id="chat-output">
+            <!-- Messages will appear here dynamically -->
+        </div>
+
+        <!-- Chat Input Area -->
+        <div id="chat">
+            <input id="input" placeholder="Type your message here..." />
+            <button id="send">Send</button>
+        </div>
+    </main>
+
+    <script>
+    // When user clicks the "Send" button
+    document.getElementById("send").addEventListener("click", async () => {
+        const input = document.getElementById("input");
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        const chatOutput = document.getElementById("chat-output");
+
+        // Display user's message
+        const userMsg = document.createElement("div");
+        userMsg.className = "message user-message";
+        userMsg.textContent = msg;
+        chatOutput.appendChild(userMsg);
+
+        // Send message to Flask backend
+        const res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: msg }),
+        });
+
+        const data = await res.json();
+
+        // Display AI/bot's response
+        const botMsg = document.createElement("div");
+        botMsg.className = "message ai-message";
+        botMsg.textContent = data.reply;
+        chatOutput.appendChild(botMsg);
+
+        // Auto-scroll to bottom and clear input
+        chatOutput.scrollTop = chatOutput.scrollHeight;
+        input.value = "";
+    });
+    </script>
+</body>
+</html>
