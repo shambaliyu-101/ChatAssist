@@ -26,10 +26,6 @@ app = Flask(__name__)
 # When someone visits the home page ("/"), Flask runs this function. "methods=['GET']" meansit only listens for people visitng the page, not sending data yet
 client = OpenAI(api_key=api_key)
 
-#
-@app.route("/test_key")
-def test_key():
-    return f"API Key loaded: {os.getenv('OPENAI_API_KEY')}"
 
 
 @app.route('/', methods=['GET'])
